@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule by Mehraaz</title>
+  <meta name="description" content="Schedule by Mehraaz is a clean Android task and schedule app for daily planning, repeats, follow-ups, and task tracking." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --soft: #eef2ff;
+      --green: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 180px, #f8fafc 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .hero {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      backdrop-filter: blur(4px);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.05;
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      margin-top: 42px;
+    }
+
+    .section h2 {
+      margin: 0 0 18px;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .shot img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      background: var(--soft);
+    }
+
+    .shot p {
+      margin: 10px 4px 2px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .download-box {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .download-box p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+
+    .small-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 34px 18px; }
+      .wrap { padding-left: 14px; padding-right: 14px; }
+      .section h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">Android APK • Private Release</div>
+      <h1>Schedule by Mehraaz</h1>
+      <p>
+        A clean Android planning app for daily tasks, repeats, follow-ups, completion tracking,
+        and simple schedule management without clutter.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://expo.dev/accounts/schedule-by-mehraaz/projects/schedule-by-mehraaz/builds/42765c1c-faf5-4934-a384-76c7b4683199">Download App</a>
+        <a class="btn btn-secondary" href="#screenshots">View Screenshots</a>
+      </div>
+      <div class="small-note">Direct Android install from the Expo build page.</div>
+    </section>
+
+    <section class="section">
+      <h2>What the app does</h2>
+      <p class="section-sub">
+        Schedule by Mehraaz helps you add tasks, choose date and time, track status, repeat important tasks,
+        and create follow-up checks when something needs attention later.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Add and manage tasks</h3>
+          <p>Create tasks with title, notes, date, and time. Edit or delete them anytime.</p>
+        </div>
+        <div class="card">
+          <h3>Repeat schedules</h3>
+          <p>Set tasks as none, daily, weekly, or monthly depending on what you need.</p>
+        </div>
+        <div class="card">
+          <h3>Follow-up system</h3>
+          <p>Add a follow-up date so the app can help you remember to check something later.</p>
+        </div>
+        <div class="card">
+          <h3>Track progress</h3>
+          <p>Mark tasks done or pending, search tasks fast, and hide or show completed items.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <h2>Screenshots</h2>
+      <p class="section-sub">
+        Real app screens from the current working version of Schedule by Mehraaz.
+      </p>
+      <div class="shots">
+        <div class="shot">
+          <img src="schedule_shot_1.png" alt="Schedule by Mehraaz home screen" />
+          <p>Home screen with clean task list and task status</p>
+        </div>
+        <div class="shot">
+          <img src="schedule_shot_2.png" alt="Schedule by Mehraaz task form" />
+          <p>Create tasks with date, time, repeat, and follow-up options</p>
+        </div>
+        <div class="shot">
+          <img src="schedule_shot_3.png" alt="Schedule by Mehraaz task details" />
+          <p>Manage tasks with edit, delete, done, and pending actions</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <h2>Download</h2>
+      <div class="download-box">
+        <p>
+          Tap the button below to open the build page and install the latest Android version of
+          <strong>Schedule by Mehraaz</strong>.
+        </p>
+        <a class="btn btn-primary" href="https://expo.dev/accounts/schedule-by-mehraaz/projects/schedule-by-mehraaz/builds/42765c1c-faf5-4934-a384-76c7b4683199">Download Schedule by Mehraaz</a>
+        <div class="small-note">
+          If Android asks for permission to install from this source, allow it and continue.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Schedule by Mehraaz · Version 1 private release
+    </div>
+  </div>
+</body>
+</html>
